@@ -17,6 +17,7 @@ public class SpriteClicker : MonoBehaviour
     [SerializeField] public InformationObject Inf;
     [SerializeField] private float obj_score;
     [SerializeField] public ParticleSystem myParticle;
+    [SerializeField] private SpriteRenderer myspriteRenderer;
     
     private void Awake()
     {
@@ -56,5 +57,15 @@ public class SpriteClicker : MonoBehaviour
             health = MaxHealth;
             HealthBar.fillAmount = 1;
         }
+    }
+    public void ChangeStat(float maxHealth, float objScore)
+    {
+        MaxHealth = maxHealth;
+        obj_score = objScore;
+        health = MaxHealth;
+    }
+    public void ChangeImage(Sprite sprite)
+    {
+        myspriteRenderer.sprite = sprite;
     }
 }
